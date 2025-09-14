@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chistes de Chuck Norris</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #fff;
+            padding: 2rem 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        #joke {
+            margin: 1.5rem 0;
+            font-size: 1.2rem;
+            color: #333;
+        }
+        #getJokeBtn {
+            background: #e67e22;
+            color: #fff;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        #getJokeBtn:hover {
+            background: #ca7512;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Chistes de Chuck Norris</h1>
+        <button id="getJokeBtn">Obtener chiste</button>
+        <div id="joke">Haz clic en el botón para ver un chiste.</div>
+    </div>
+    <script>
+        const jokeDiv = document.getElementById('joke');
+        const btn = document.getElementById('getJokeBtn');
+
+        btn.addEventListener('click', async () => {
+            jokeDiv.textContent = 'Cargando...';
+            try {
+                const response = await fetch('https://api.chucknorris.io/jokes/random');
+                if (!response.ok) throw new Error('Error al obtener el chiste');
+                const data = await response.json();
+                jokeDiv.textContent = data.value;
+            } catch (error) {
+                jokeDiv.textContent = 'No se pudo obtener el chiste. Intenta de nuevo.';
+            }
+        });
+    </script>
+</body>
+</html>
